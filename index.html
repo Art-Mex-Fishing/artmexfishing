@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art Mex Fishing | Señuelos artesanales hechos a mano en Nayarit</title>
+  <meta name="description" content="Señuelos artesanales de alto desempeño para pesca deportiva, hechos y calibrados a mano en Nayarit, México. Crappie, Fat, Goliat, Popper y Speed Pencil.">
+  <meta property="og:title" content="Art Mex Fishing | Señuelos artesanales">
+  <meta property="og:description" content="Señuelos hechos y calibrados a mano en Nayarit, México.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/logo-bg.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070b10;
+      --bg-alt: #0c131c;
+      --card: #111a25;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #e8e4da;
+      --muted: #9aa3ad;
+      --gold: #e8bd68;
+      --gold-dark: #b8904a;
+      --wa: #25d366;
+      --radius: 14px;
+      --wrap: 1120px;
+      --head: "Barlow Condensed", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1rem/1.65 "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: min(var(--wrap), 100% - 32px); margin-inline: auto; }
+    section { padding: 88px 0; }
+    .alt { background: var(--bg-alt); }
+
+    h1, h2, h3 { font-family: var(--head); font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; }
+    .eyebrow {
+      font: 600 0.75rem/1 "Inter", sans-serif;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-head { max-width: 640px; margin-bottom: 44px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); text-transform: uppercase; margin: 12px 0 10px; }
+    .section-head p { color: var(--muted); }
+
+    /* Botones */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: transform .2s, background .2s, color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: var(--bg); }
+    .btn-gold:hover { background: #f2cd85; }
+    .btn-ghost { border: 1.5px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-wa { background: var(--wa); color: #04210f; }
+
+    /* Navegación */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 16, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .nav-logo img { height: 36px; width: auto; }
+    .nav-links { display: flex; gap: 28px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links a { color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav .btn { padding: 9px 16px; font-size: 0.78rem; }
+
+    /* Hero */
+    .hero {
+      padding: 110px 0 96px;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 0%, rgba(232, 189, 104, 0.10), transparent 60%),
+        linear-gradient(180deg, #0d1824 0%, var(--bg) 100%);
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.75rem); text-transform: uppercase; max-width: 14ch; margin: 18px 0 20px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 540px; color: var(--muted); font-size: 1.08rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 18px; }
+    .hero small { color: var(--muted); font-size: 0.85rem; }
+
+    /* Catálogo */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .product {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; transition: transform .25s, border-color .25s;
+    }
+    .product:hover { transform: translateY(-4px); border-color: rgba(232, 189, 104, 0.4); }
+    .product-img {
+      aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 20px;
+      background: radial-gradient(circle at 50% 40%, #172434, #0b121b 70%);
+    }
+    .product-img img { max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.7)); transition: transform .3s; }
+    .product:hover .product-img img { transform: scale(1.06); }
+    .product-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .product h3 { font-size: 1.5rem; text-transform: uppercase; }
+    .specs { font-size: 0.85rem; color: var(--gold); margin: 2px 0 10px; }
+    .product p { font-size: 0.92rem; color: var(--muted); flex: 1; }
+    .product-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .price { font-weight: 600; }
+    .more { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* Proceso */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .step b { font-family: var(--head); font-size: 2.4rem; color: var(--gold); opacity: .45; }
+    .step h3 { font-size: 1.35rem; text-transform: uppercase; margin: 8px 0 8px; }
+    .step p { color: var(--muted); font-size: 0.95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .chips li { list-style: none; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; color: var(--muted); }
+
+    /* Galería */
+    .gallery {
+      display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 360px); gap: 14px;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px;
+      scrollbar-color: var(--gold-dark) transparent;
+    }
+    .gallery button {
+      scroll-snap-align: start; border: 0; padding: 0; cursor: zoom-in;
+      border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--card);
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .gallery button:hover img { transform: scale(1.04); }
+    .gallery-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; color: var(--muted); }
+    .gallery-foot strong { color: var(--gold); }
+
+    dialog {
+      border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 90vh; margin: auto;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.9); }
+    dialog img { max-height: 86vh; width: auto; border-radius: 10px; }
+    .lb-btn {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+      background: rgba(0,0,0,.5); color: #fff; font-size: 1.6rem; cursor: pointer;
+    }
+    .lb-prev { left: 16px; } .lb-next { right: 16px; }
+    .lb-close { top: 20px; right: 16px; transform: none; }
+
+    /* FAQ */
+    .faq { max-width: 780px; }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; padding: 20px 0;
+      display: flex; justify-content: space-between; gap: 16px; font-weight: 600;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); padding: 0 0 20px; max-width: 680px; }
+
+    /* Contacto / Footer */
+    .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+    .contact p { color: var(--muted); }
+    .contact-box { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .contact-box h3 { font-size: 1.6rem; text-transform: uppercase; margin-bottom: 10px; }
+    .contact-box .btn { width: 100%; margin: 20px 0; }
+    .social { display: flex; gap: 10px; }
+    .social a {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 10px; color: var(--muted); transition: color .2s, border-color .2s;
+    }
+    .social a:hover { color: var(--gold); border-color: var(--gold); }
+    .social svg { width: 20px; height: 20px; }
+    footer { padding: 28px 0 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+    .fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      width: 56px; height: 56px; border-radius: 50%; background: var(--wa);
+      display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+      transition: transform .2s;
+    }
+    .fab:hover { transform: scale(1.07); }
+    .fab svg { width: 30px; height: 30px; color: #fff; }
+
+    @media (max-width: 860px) {
+      section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .steps, .contact { grid-template-columns: 1fr; }
+      .hero { padding: 72px 0 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#" class="nav-logo"><img src="img/logo-bg.png" alt="Art Mex Fishing" width="120" height="36"></a>
+      <div class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-gold" href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Hecho a mano en Nayarit, México</span>
+      <h1>Señuelos artesanales para <span>pesca real</span></h1>
+      <p>De pescadores para pescadores… Art Mex contigo en cada lance.</p>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn btn-gold">Ver catálogo</a>
+        <a href="https://wa.me/523223552912?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20los%20se%C3%B1uelos%20de%20Art%20Mex%20Fishing." target="_blank" rel="noopener" class="btn btn-ghost">Escribir por WhatsApp</a>
+      </div>
+      <small>Producción artesanal bajo pedido · Stock limitado</small>
+    </div>
+  </header>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Primera línea oficial</span>
+        <h2>Catálogo</h2>
+        <p>Diez modelos en cinco categorías de tamaño. Toca un modelo para consultar sus detalles o solicitar información. Todos los precios son en pesos mexicanos (MXN) por pieza individual.</p>
+      </div>
+
+      <ul class="chips" style="margin:0 0 24px" aria-label="Categorías de tamaño">
+        <li>Mini · 9 cm · $300</li>
+        <li>Chico · 12–13 cm · $400</li>
+        <li>Mediano · 15 cm · $600</li>
+        <li>Grande · 18–20 cm · $750</li>
+        <li>Extra grande · más de 20 cm · A cotizar</li>
+      </ul>
+      <div class="grid">
+        <a href="productos/crappie-13.html" class="product">
+          <div class="product-img"><img src="img/productos/Crappie13-removebg-preview.png" alt="Señuelo Crappie 13" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Crappie 13</h3>
+            <span class="specs">Chico · 13 cm · 1.20–1.50 oz</span>
+            <p>Suspendido con hundimiento lento. Media agua, lances de 70+ m.</p>
+            <div class="product-foot"><span class="price">$400 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/crappie-15.html" class="product">
+          <div class="product-img"><img src="img/productos/Crappie15-removebg-preview.png" alt="Señuelo Crappie 15" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Crappie 15</h3>
+            <span class="specs">Mediano · 15 cm · 2.10–2.35 oz</span>
+            <p>Versión robusta con más empuje, para depredadores de buen tamaño.</p>
+            <div class="product-foot"><span class="price">$600 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/fat-13.html" class="product">
+          <div class="product-img"><img src="img/productos/Fat13-removebg-preview.png" alt="Señuelo Fat 13" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Fat 13</h3>
+            <span class="specs">Chico · 13 cm · 2.80–3.15 oz</span>
+            <p>Cuerpo robusto y estable. Buen control en corrientes.</p>
+            <div class="product-foot"><span class="price">$400 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/goliat-12.html" class="product">
+          <div class="product-img"><img src="img/productos/Goliat12-removebg-preview.png" alt="Señuelo Goliat 12" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Goliat 12</h3>
+            <span class="specs">Chico · 12 cm · 1.50–1.60 oz</span>
+            <p>Compacto y versátil. Ideal para twitch and go y surf casting.</p>
+            <div class="product-foot"><span class="price">$400 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/popper-18.html" class="product">
+          <div class="product-img"><img src="img/productos/Popper18-removebg-preview.png" alt="Señuelo Popper 18" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Popper 18</h3>
+            <span class="specs">Grande · 18 cm · 2.70–3.00 oz</span>
+            <p>Flotante de superficie: burbujas y salpicadura para ataques explosivos.</p>
+            <div class="product-foot"><span class="price">$750 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/speed-pencil-18.html" class="product">
+          <div class="product-img"><img src="img/productos/Speedpencil18_-removebg-preview.png" alt="Señuelo Speed Pencil 18" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Speed Pencil 18</h3>
+            <span class="specs">Grande · 18 cm · 2.80–3.30 oz</span>
+            <p>Hundimiento rápido y alcance de 100+ m. Principalmente agua salada.</p>
+            <div class="product-foot"><span class="price">$750 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/sardina-18.html" class="product">
+          <div class="product-img"><img src="img/productos/Sardina18-removebg-preview.png" alt="Señuelo Sardina 18" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Sardina 18</h3>
+            <span class="specs">Grande · 18 cm · 2.35–2.65 oz</span>
+            <p>Señuelo artesanal de 18 cm.</p>
+            <div class="product-foot"><span class="price">$750 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/goliat-18.html" class="product">
+          <div class="product-img"><img src="img/productos/Goliat18-removebg-preview.png" alt="Señuelo Goliat 18" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Goliat 18</h3>
+            <span class="specs">Grande · 18 cm · 3.35–3.60 oz</span>
+            <p>Señuelo artesanal de 18 cm.</p>
+            <div class="product-foot"><span class="price">$750 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/sardina-12.html" class="product">
+          <div class="product-img"><img src="img/productos/Sardina12_-removebg-preview.png" alt="Señuelo Sardina 12" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Sardina 12</h3>
+            <span class="specs">Chico · 12 cm · 1.30–1.50 oz</span>
+            <p>Señuelo artesanal de 12 cm.</p>
+            <div class="product-foot"><span class="price">$400 MXN</span><span class="more">Ver →</span></div>
+          </div>
+        </a>
+        <a href="productos/sardina-9.html" class="product">
+          <div class="product-img"><img src="img/productos/Sardina9-removebg-preview.png" alt="Señuelo Sardina 9" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Sardina 9</h3>
+            <span class="specs">Mini · 9 cm · 0.80–1.00 oz</span>
+            <p>Versión mini de la familia Sardina, ideal para una presentación de menor tamaño.</p>
+            <div class="product-foot"><span class="price">$300 MXN</span><span class="more">Consultar →</span></div>
+          </div>
+        </a>
+
+        <a href="productos/extra-grande.html" class="product">
+          <div class="product-img"><img src="img/productos/ExtraGrande-removebg-preview.png" alt="Señuelo extra grande de más de 20 cm" loading="lazy"></div>
+          <div class="product-body">
+            <h3>Extra grande</h3>
+            <span class="specs">+20 cm · 7.50–8.00 oz · Sobre pedido</span>
+            <p>Modelos especiales de más de 20 cm. El precio puede variar dependiendo del diseño, tamaño y modelo solicitado.</p>
+            <div class="product-foot"><span class="price">A cotizar</span><span class="more">Consultar →</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="gallery-foot">
+        <span><strong>Ventas al mayoreo:</strong> solicita descuentos para pedidos por volumen.</span>
+        <a href="https://wa.me/523223552912?text=Hola%2C%20me%20interesa%20solicitar%20informaci%C3%B3n%20sobre%20precios%20y%20descuentos%20de%20mayoreo%20de%20Art%20Mex%20Fishing." target="_blank" rel="noopener" class="btn btn-ghost">Solicitar descuentos de mayoreo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Taller, no fábrica</span>
+        <h2>Cómo se hace</h2>
+        <p>Cada señuelo se construye pieza por pieza para que se sienta vivo en el agua y aguante jornadas reales.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <b>01</b>
+          <h3>Diseño y tallado</h3>
+          <p>Se elige la madera y se talla el cuerpo hasta lograr el perfil, volumen y equilibrio buscados.</p>
+        </div>
+        <div class="step">
+          <b>02</b>
+          <h3>Resina y pintura</h3>
+          <p>Recubrimiento de resina de alta resistencia, pintura a mano y sellado para uso en mar y río.</p>
+        </div>
+        <div class="step">
+          <b>03</b>
+          <h3>Control de calidad</h3>
+          <p>Revisamos individualmente el sellado, el acabado y la durabilidad de cada pieza, respaldada por nuestra garantía Art Mex.</p>
+        </div>
+      </div>
+      <ul class="chips">
+        <li>Cada pieza es única</li>
+        <li>Madera + resina</li>
+        <li>Pintura de alta durabilidad</li>
+        <li>Lance de largo alcance</li>
+        <li>Probados en mar y agua dulce</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Resultados reales</span>
+        <h2>En el agua</h2>
+        <p>Capturas de pescadores que usan Art Mex Fishing.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <div class="gallery-foot">
+        <span>¿Pescaste algo con nuestros señuelos? Etiquétanos en <strong>@artmexfishing</strong></span>
+        <a href="https://www.instagram.com/artmexfishing" target="_blank" rel="noopener" class="btn btn-ghost">Ver Instagram →</a>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="lightbox">
+    <img id="lb-img" src="" alt="Captura con señuelo Art Mex Fishing">
+    <button class="lb-btn lb-prev" aria-label="Anterior">‹</button>
+    <button class="lb-btn lb-next" aria-label="Siguiente">›</button>
+    <button class="lb-btn lb-close" aria-label="Cerrar">×</button>
+  </dialog>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap faq">
+      <div class="section-head">
+        <span class="eyebrow">Dudas comunes</span>
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <details>
+        <summary>¿Cuánto tarda el envío?</summary>
+        <p>Nacional: 5 a 6 días hábiles. Internacional: 2 a 3 semanas. Siempre te compartimos el número de rastreo.</p>
+      </details>
+      <details>
+        <summary>¿Qué métodos de pago aceptan?</summary>
+        <p>Transferencia, depósito y, según el caso, efectivo. El pago con tarjeta llegará pronto.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir colores personalizados?</summary>
+        <p>Sí. Escríbenos por WhatsApp con el color o diseño que buscas y te cotizamos. Los pedidos personalizados tardan de 7 a 14 días.</p>
+      </details>
+      <details>
+        <summary>¿Los colores son iguales a las fotos?</summary>
+        <p>Muy cercanos, aunque cada pantalla varía un poco. Al ser pintados a mano, cada señuelo es único.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto duran?</summary>
+        <p>Con cuidado básico (enjuagar con agua dulce después del mar y guardarlos secos) duran años. El desgaste normal por uso no está cubierto.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="wrap contact">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Sobre nosotros</span>
+        <h2>Art Mex Fishing</h2>
+        <p>Nacimos en Nayarit con una idea sencilla: unir el detalle artesanal con el desempeño que exige la pesca deportiva. No competimos en cantidad, sino en confianza.</p>
+      </div>
+      <div class="contact-box">
+        <h3>Hagamos tu pedido</h3>
+        <p>Modelos personalizados, colores específicos o pedidos por volumen: escríbenos directo.</p>
+        <a href="https://wa.me/523223552912?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20los%20se%C3%B1uelos%20de%20Art%20Mex%20Fishing." target="_blank" rel="noopener" class="btn btn-wa">Escribir por WhatsApp</a>
+        <div class="social">
+          <a href="https://www.instagram.com/artmexfishing" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/share/14vfnYuoSgX/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ernestolopezayala" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year">2026</span> Art Mex Fishing · Nayarit, México
+  </footer>
+
+  <a class="fab" href="https://wa.me/523223552912?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20los%20se%C3%B1uelos%20de%20Art%20Mex%20Fishing." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // Galería: imágenes según los nombres actuales de la carpeta lifestyle
+    const photos = [
+      "img/lifestyle/1.jpg",
+      "img/lifestyle/2.jpg",
+      "img/lifestyle/3.jpg",
+      "img/lifestyle/4.png",
+      "img/lifestyle/5.jpg",
+      "img/lifestyle/6.jpg",
+      "img/lifestyle/7.jpg",
+      "img/lifestyle/8.jpg",
+      "img/lifestyle/9.png",
+      "img/lifestyle/10.png",
+      "img/lifestyle/11.png",
+      "img/lifestyle/12.png",
+      "img/lifestyle/13.png",
+      "img/lifestyle/14.png",
+      "img/lifestyle/15.png",
+      "img/lifestyle/16.png",
+      "img/lifestyle/17.png",
+      "img/lifestyle/18.png",
+      "img/lifestyle/19.png",
+      "img/lifestyle/20.png",
+      "img/lifestyle/21.png",
+      "img/lifestyle/22.png",
+      "img/lifestyle/23.png",
+      "img/lifestyle/24.jpg",
+      "img/lifestyle/25.png",
+      "img/lifestyle/26.jpg",
+      "img/lifestyle/27.jpg",
+      "img/lifestyle/28.png",
+      "img/lifestyle/29.jpg"
+    ];
+    const gallery = document.getElementById('gallery');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    let current = 0;
+
+    photos.forEach((src, i) => {
+      const b = document.createElement('button');
+      b.innerHTML = `<img src="${src}" alt="Captura con señuelo Art Mex Fishing" loading="lazy">`;
+      b.onclick = () => open(i);
+      gallery.appendChild(b);
+    });
+
+    function open(i) {
+      current = (i + photos.length) % photos.length;
+      lbImg.src = photos[current];
+      if (!lb.open) lb.showModal();
+    }
+    lb.querySelector('.lb-prev').onclick = () => open(current - 1);
+    lb.querySelector('.lb-next').onclick = () => open(current + 1);
+    lb.querySelector('.lb-close').onclick = () => lb.close();
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.open) return;
+      if (e.key === 'ArrowLeft') open(current - 1);
+      if (e.key === 'ArrowRight') open(current + 1);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
